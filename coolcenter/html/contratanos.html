@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contratanos</title>
+    <link rel="stylesheet" href="\css\style.css">
+    <script> src="contratanos.js"</script>
+    <style> 
+    body {
+      background-color: #f4fafe;
+    }
+    </style>
+</head>
+<body >
+    <div id="colorini">
+    <section class="servicio-ac">
+  <div style="text-align: center;" class="servicio-info">
+    <h2 class="h2">Reparación y Mantenimiento de Aires Acondicionados</h2>
+    <p>
+    Mantén tu aire acondicionado funcionando al 100%.  
+    Ofrecemos servicio rápido, confiable y garantizado en Culiacán y alrededores.
+    </p>
+    <ul>
+      <p>✔ Diagnóstico y reparación de fallas</p>
+      <p>✔ Limpieza y mantenimiento preventivo</p>
+      <p>✔ Instalación y revisión de equipos</p>
+      <p>✔ Atención a domicilio</p>
+    </ul>
+    <p style="text-align: center;"class="precio">Desde $500 MXN por servicio</p>
+  </div>
+
+  <div class="formulario_servicio">
+    <h3>Solicita tu servicio</h3>
+    <form>
+      <p>nombre</p>
+      <label for="nombre"></label>
+      <input type="text" id="nombre" required>
+      
+      <p>telefono</p>
+      <label for="telefono"></label>
+      <input type="tel" id="telefono" required>
+      
+      <p>direccion</p>
+      <label for="direccion"></label>
+      <input type="text" id="direccion" required>
+      
+      <p>detalles del servicio</p>
+      <label for="mensaje"></label>
+      <textarea id="mensaje" rows="4"></textarea><br><br>
+      
+      <p>servicio</p>
+      <select name="servicios" id="tipio_servicio"  required>
+        <option value="instalacion">Instalación</option>
+        <option value="reparacion">Reparación</option>
+        <option value="mantenimiento">Mantenimiento</option>
+        <option value="limpieza">Limpieza</option>
+      </select><br><br>
+
+      <button type="submit" class="boton-registro">Enviar</button><br><br>
+        <a href="inicio.html">ir a inicio</a>
+    </form>
+   </div>
+  </div>
+</section>
+</body>
+</html>

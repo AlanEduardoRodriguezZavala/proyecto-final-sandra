@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="\css\style.css">
+  <style>
+ 
+  </style>
+</head>
+<body>
+    <div class="navcar"  >
+        <h2 id="total">Total: $0</h2>
+        <button id="comprar">Comprar</button>
+        </div>
+        <h1 style="text-align: center; color: black;">Carrito de Compras</h1>
+
+        
+    </div>
+
+    <div class="colorini">
+    <div class="lista-compras" id="carrito-contenedor">
+      
+    </div>
+    
+   
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const contenedor = document.getElementById("carrito-contenedor");
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  function mostrarCarrito() {
+    contenedor.innerHTML = "";
+    let total = 0;
+
+    carrito.forEach((producto, index) => {
+      // Convertir precio a número
+      let precioNumerico = Number(
+        producto.precio.replace("$", "").replace(/,/g, "")
+      );
+      total += precioNumerico;
+
+      const div = document.createElement("div");
+      div.classList.add("producto");
+
+      div.innerHTML = `
+        <img src="${producto.imagen}" alt="${producto.nombre}">
+        <div>
+          <h2>${producto.nombre}</h2>
+          <p>${producto.descripcion}</p>
+          <p>${producto.precio}</p>
+          <button class="eliminar">Eliminar</button>
+        </div>
+      `;
+
+      div.querySelector(".eliminar").addEventListener("click", () => {
+        carrito.splice(index, 1);
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        mostrarCarrito();
+      });
+
+      contenedor.appendChild(div);
+    });
+
+    document.getElementById("total").textContent =
+      "Total: $" + total.toLocaleString();
+  }
+
+  mostrarCarrito();
+
+  document.getElementById("comprar").addEventListener("click", () => {
+    if (carrito.length === 0) {
+      alert("El carrito está vacío ");
+      return;
+    }
+
+    let total = carrito.reduce((acc, producto) => {
+      return acc + Number(producto.precio.replace("$", "").replace(/,/g, ""));
+    }, 0);
+
+    alert("Compra realizada por $" + total.toLocaleString() + " ");
+
+    localStorage.removeItem("carrito");
+    carrito = [];
+    mostrarCarrito();
+  });
+});
+</script>
+</body>
+</html>
